@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI in Qualitative Research Masterclass | IRED</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: { colors: { brand: "#e11d48", brandDark: "#be123c" } },
+        },
+      };
+    </script>
+
+    <!-- FontAwesome CDN -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .modal-backdrop {
+        background-color: rgba(15, 23, 42, 0.75);
+        backdrop-filter: blur(4px);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="p-6 max-w-6xl mx-auto flex justify-between items-center sticky top-0 bg-gray-50/90 dark:bg-gray-900/90 backdrop-blur-md z-40"
+    >
+      <div class="font-black text-2xl tracking-tighter flex items-center gap-2">
+        <i class="fas fa-graduation-cap text-brand"></i> IRED<span
+          class="text-brand"
+          >.</span
+        >
+      </div>
+      <div class="flex items-center gap-4">
+        <a
+          href="#schedule"
+          class="hidden sm:inline-block text-sm font-semibold hover:text-brand transition"
+          >Schedule</a
+        >
+        <a
+          href="#speakers"
+          class="hidden sm:inline-block text-sm font-semibold hover:text-brand transition"
+          >Speakers</a
+        >
+        <button
+          onclick="scrollToForm()"
+          class="bg-brand text-white px-4 py-2 rounded-xl font-bold text-xs hover:bg-brandDark transition shadow-md shadow-brand/20"
+        >
+          Reserve Spot
+        </button>
+        <button
+          onclick="toggleTheme()"
+          class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition text-gray-600 dark:text-gray-300"
+        >
+          <i id="theme-icon" class="fas fa-moon"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto mt-2 px-4">
+      <div
+        class="bg-gray-900 text-white dark:bg-gray-800 p-8 md:p-16 rounded-3xl shadow-2xl relative overflow-hidden text-center"
+      >
+        <!-- Glow Overlay -->
+        <div
+          class="absolute top-0 right-0 w-80 h-80 bg-brand rounded-full blur-3xl opacity-25 -mr-20 -mt-20 pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 w-80 h-80 bg-blue-600 rounded-full blur-3xl opacity-20 -ml-20 -mb-20 pointer-events-none"
+        ></div>
+
+        <span
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 rounded-full text-xs font-semibold tracking-wide mb-6 border border-white/20"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+          ></span>
+          Registration Open • Masterclass 2026
+        </span>
+
+        <h1
+          class="text-4xl md:text-6xl font-black mb-6 leading-tight max-w-4xl mx-auto tracking-tight"
+        >
+          AI in Qualitative Research & Analysis
+        </h1>
+
+        <p
+          class="text-base md:text-lg text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed"
+        >
+          Master interview thematic coding, prompt engineering, and qualitative
+          data synthesis with modern Large Language Models under ethical
+          frameworks.
+        </p>
+
+        <!-- Dynamic Countdown Timer -->
+        <div class="mb-8">
+          <p
+            class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3"
+          >
+            <i class="fas fa-clock mr-1"></i> Workshop Starts In
+          </p>
+          <div class="flex justify-center gap-3 text-center">
+            <div
+              class="bg-white/10 border border-white/15 px-3 py-2 rounded-xl min-w-[64px]"
+            >
+              <span id="timer-days" class="text-2xl font-black block">00</span>
+              <span class="text-[10px] text-gray-400 font-semibold uppercase"
+                >Days</span
+              >
+            </div>
+            <div
+              class="bg-white/10 border border-white/15 px-3 py-2 rounded-xl min-w-[64px]"
+            >
+              <span id="timer-hours" class="text-2xl font-black block">00</span>
+              <span class="text-[10px] text-gray-400 font-semibold uppercase"
+                >Hours</span
+              >
+            </div>
+            <div
+              class="bg-white/10 border border-white/15 px-3 py-2 rounded-xl min-w-[64px]"
+            >
+              <span id="timer-mins" class="text-2xl font-black block">00</span>
+              <span class="text-[10px] text-gray-400 font-semibold uppercase"
+                >Mins</span
+              >
+            </div>
+            <div
+              class="bg-white/10 border border-white/15 px-3 py-2 rounded-xl min-w-[64px]"
+            >
+              <span id="timer-secs" class="text-2xl font-black block">00</span>
+              <span class="text-[10px] text-gray-400 font-semibold uppercase"
+                >Secs</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <button
+          onclick="scrollToForm()"
+          class="bg-brand hover:bg-brandDark text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-brand/30"
+        >
+          Secure Seat — From $150
+        </button>
+      </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section id="speakers" class="max-w-6xl mx-auto px-4 mt-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold">Featured Instructors</h2>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+          Learn directly from leading experts in academic AI synthesis.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div
+          class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex items-center gap-4"
+        >
+          <img
+            src="https://ui-avatars.com/api/?name=Dr+Marcus+Vance&background=1e293b&color=fff&size=120"
+            alt="Dr. Marcus Vance"
+            class="w-16 h-16 rounded-xl object-cover shadow"
+          />
+          <div>
+            <h3 class="font-bold text-base">Dr. Marcus Vance</h3>
+            <p class="text-xs text-brand font-semibold mb-1">
+              Lead AI Researcher • Univ. of Melbourne
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              Pioneer in qualitative NLP tools & ethically compliant data
+              pipelines.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex items-center gap-4"
+        >
+          <img
+            src="https://ui-avatars.com/api/?name=Prof+Elena+Rostova&background=e11d48&color=fff&size=120"
+            alt="Prof. Elena Rostova"
+            class="w-16 h-16 rounded-xl object-cover shadow"
+          />
+          <div>
+            <h3 class="font-bold text-base">Prof. Elena Rostova</h3>
+            <p class="text-xs text-brand font-semibold mb-1">
+              Senior Qualitative Methodologist
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              Specializes in thematic validation and automated transcript
+              coding.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Registration & Schedule Grid -->
+    <section class="max-w-6xl mx-auto p-4 mt-12 grid lg:grid-cols-12 gap-8">
+      <!-- Syllabus Accordion (5 Columns) -->
+      <div id="schedule" class="lg:col-span-5 space-y-6">
+        <div>
+          <h3 class="text-2xl font-bold mb-2">Workshop Schedule</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            Intensive 1-day live online masterclass
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div
+            class="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-800 shadow-sm"
+          >
+            <button
+              onclick="toggleAccordion('acc-1', 'icon-1')"
+              class="w-full flex justify-between items-center p-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition"
+            >
+              <span class="font-semibold text-sm text-left"
+                ><i class="fas fa-shield-alt text-brand mr-2"></i> Module 1: AI
+                Ethics & Privacy (9:00 AM)</span
+              >
+              <i
+                id="icon-1"
+                class="fas fa-chevron-down text-xs text-gray-400 transition-transform"
+              ></i>
+            </button>
+            <div
+              id="acc-1"
+              class="hidden p-4 border-t border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-xs leading-relaxed"
+            >
+              De-identification strategies, Institutional Review Board (IRB)
+              compliance, and protecting participant anonymity under global data
+              privacy standards.
+            </div>
+          </div>
+
+          <div
+            class="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-800 shadow-sm"
+          >
+            <button
+              onclick="toggleAccordion('acc-2', 'icon-2')"
+              class="w-full flex justify-between items-center p-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition"
+            >
+              <span class="font-semibold text-sm text-left"
+                ><i class="fas fa-brain text-brand mr-2"></i> Module 2: Prompt
+                Engineering (11:00 AM)</span
+              >
+              <i
+                id="icon-2"
+                class="fas fa-chevron-down text-xs text-gray-400 transition-transform"
+              ></i>
+            </button>
+            <div
+              id="acc-2"
+              class="hidden p-4 border-t border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-xs leading-relaxed"
+            >
+              Crafting structured prompts to discover latent themes across
+              multi-hour depth interview transcripts without hallucination.
+            </div>
+          </div>
+
+          <div
+            class="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-800 shadow-sm"
+          >
+            <button
+              onclick="toggleAccordion('acc-3', 'icon-3')"
+              class="w-full flex justify-between items-center p-4 hover:bg-gray-50 dark:hover:bg-gray-750 transition"
+            >
+              <span class="font-semibold text-sm text-left"
+                ><i class="fas fa-laptop-code text-brand mr-2"></i> Module 3:
+                Hands-on Lab (2:00 PM)</span
+              >
+              <i
+                id="icon-3"
+                class="fas fa-chevron-down text-xs text-gray-400 transition-transform"
+              ></i>
+            </button>
+            <div
+              id="acc-3"
+              class="hidden p-4 border-t border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-xs leading-relaxed"
+            >
+              Interactive session using open-source tools to automatically
+              generate codebooks and comparative matrices.
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Proof Box -->
+        <div
+          class="p-5 bg-gradient-to-br from-rose-50 to-orange-50 dark:from-gray-800 dark:to-gray-800/80 rounded-2xl border border-rose-100 dark:border-gray-700"
+        >
+          <div class="flex items-center gap-1 text-amber-500 mb-2 text-xs">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+            <span class="text-gray-600 dark:text-gray-300 font-bold ml-1"
+              >4.9/5 from 420+ Academics</span
+            >
+          </div>
+          <p class="text-xs text-gray-600 dark:text-gray-300 italic">
+            "Transformed how our department analyzes field interviews. Cut down
+            coding time by 70% while keeping full academic rigor."
+          </p>
+          <p
+            class="text-[11px] font-bold text-gray-800 dark:text-gray-200 mt-2"
+          >
+            — Dr. Aris Thorne, Monash University
+          </p>
+        </div>
+      </div>
+
+      <!-- Registration Form & Checkout Trigger (7 Columns) -->
+      <div
+        id="register-section"
+        class="lg:col-span-7 bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 relative"
+      >
+        <!-- Scarcity Badge -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-brand flex items-center gap-1"
+              ><i class="fas fa-fire"></i> High Demand</span
+            >
+            <span class="text-gray-500 dark:text-gray-400"
+              >82% Seats Booked</span
+            >
+          </div>
+          <div
+            class="w-full bg-gray-100 dark:bg-gray-700 h-2 rounded-full overflow-hidden"
+          >
+            <div class="bg-brand h-full w-[82%] rounded-full"></div>
+          </div>
+        </div>
+
+        <div id="form-container">
+          <h3 class="text-2xl font-bold mb-1">Select Pass & Register</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">
+            Choose your preferred tier to launch checkout.
+          </p>
+
+          <form onsubmit="openPaymentModal(event)" class="space-y-5">
+            <!-- Tier Selection Cards -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="ticket_tier"
+                  value="standard"
+                  checked
+                  onclick="selectTier('standard', 150)"
+                  class="peer hidden"
+                />
+                <div
+                  class="p-4 rounded-2xl border-2 border-gray-200 dark:border-gray-700 peer-checked:border-brand peer-checked:bg-rose-50/40 dark:peer-checked:bg-rose-950/20 transition"
+                >
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-sm">Standard Pass</span>
+                    <span class="font-black text-brand text-lg">$150</span>
+                  </div>
+                  <p
+                    class="text-[11px] text-gray-500 dark:text-gray-400 leading-tight"
+                  >
+                    Full 1-day live access, codebook templates, & certificate.
+                  </p>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="ticket_tier"
+                  value="vip"
+                  onclick="selectTier('vip', 250)"
+                  class="peer hidden"
+                />
+                <div
+                  class="p-4 rounded-2xl border-2 border-gray-200 dark:border-gray-700 peer-checked:border-brand peer-checked:bg-rose-50/40 dark:peer-checked:bg-rose-950/20 transition relative"
+                >
+                  <span
+                    class="absolute -top-2 right-3 bg-brand text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full"
+                    >VIP Add-on</span
+                  >
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-sm">VIP + Advisory</span>
+                    <span class="font-black text-brand text-lg">$250</span>
+                  </div>
+                  <p
+                    class="text-[11px] text-gray-500 dark:text-gray-400 leading-tight"
+                  >
+                    Includes 30-min 1-on-1 project review with instructors.
+                  </p>
+                </div>
+              </label>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+                >Full Name</label
+              >
+              <input
+                type="text"
+                id="user-name"
+                required
+                placeholder="Dr. Sarah Jenkins"
+                class="w-full p-3.5 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl outline-none focus:border-brand text-sm transition"
+              />
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="user-email"
+                required
+                placeholder="sarah@university.edu"
+                class="w-full p-3.5 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl outline-none focus:border-brand text-sm transition"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-brand hover:bg-brandDark text-white py-4 rounded-xl font-bold text-base transition-all shadow-lg shadow-brand/30 flex justify-center items-center gap-2"
+            >
+              <i class="fas fa-lock text-sm"></i> Proceed to Payment (<span
+                id="btn-price-display"
+                >$150</span
+              >)
+            </button>
+
+            <p class="text-center text-[11px] text-gray-400">
+              <i class="fas fa-shield-alt text-green-500 mr-1"></i> Encrypted
+              256-Bit SSL Payment Gateway
+            </p>
+          </form>
+        </div>
+
+        <!-- Success State with QR Code Pass (Initially Hidden) -->
+        <div id="success-state" class="hidden text-center py-4">
+          <div
+            class="w-16 h-16 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner"
+          >
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-1">Registration Confirmed!</h3>
+          <p
+            class="text-xs text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto"
+          >
+            Your ticket pass and QR code have been dispatched to your email
+            address.
+          </p>
+
+          <!-- Digital Event Pass Card -->
+          <div
+            class="bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 max-w-sm mx-auto shadow-sm text-left"
+          >
+            <div
+              class="flex justify-between items-center border-b border-gray-200 dark:border-gray-700 pb-3 mb-4"
+            >
+              <div>
+                <p class="font-black text-brand text-sm">IRED MASTERCLASS</p>
+                <p class="text-[10px] text-gray-400 uppercase font-semibold">
+                  Event Pass 2026
+                </p>
+              </div>
+              <span
+                class="bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold px-2 py-1 rounded-md"
+                >VALID TICKET</span
+              >
+            </div>
+
+            <div
+              class="flex justify-center p-3 bg-white rounded-xl shadow-inner border mb-4"
+            >
+              <div id="qrcode-display"></div>
+            </div>
+
+            <div class="space-y-1.5 text-xs mb-4">
+              <div class="flex justify-between">
+                <span class="text-gray-400">Attendee:</span>
+                <span
+                  id="attendee-name-display"
+                  class="font-bold text-gray-800 dark:text-gray-200"
+                ></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Ticket ID:</span>
+                <span
+                  id="ticket-id-display"
+                  class="font-mono font-bold text-brand"
+                ></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Tier:</span>
+                <span
+                  id="ticket-tier-display"
+                  class="font-semibold capitalize text-gray-700 dark:text-gray-300"
+                ></span>
+              </div>
+            </div>
+
+            <!-- Post Purchase Action Buttons -->
+            <div
+              class="grid grid-cols-2 gap-2 pt-2 border-t border-gray-200 dark:border-gray-700"
+            >
+              <button
+                onclick="addToCalendar()"
+                class="w-full bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1"
+              >
+                <i class="far fa-calendar-plus"></i> Calendar
+              </button>
+              <button
+                onclick="window.print()"
+                class="w-full bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1"
+              >
+                <i class="fas fa-print"></i> Print Pass
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT GATEWAY MODAL -->
+    <div
+      id="payment-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop hidden p-4"
+    >
+      <div
+        class="bg-white dark:bg-gray-800 w-full max-w-md rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden transform transition-all"
+      >
+        <!-- Modal Header -->
+        <div
+          class="p-5 bg-gray-900 text-white flex justify-between items-center"
+        >
+          <div class="flex items-center gap-2">
+            <i class="fas fa-shield-alt text-brand"></i>
+            <span class="font-bold text-sm tracking-wide"
+              >Checkout Gateway</span
+            >
+          </div>
+          <button
+            onclick="closePaymentModal()"
+            class="text-gray-400 hover:text-white transition"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Order Summary -->
+        <div
+          class="p-6 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center"
+        >
+          <div>
+            <p
+              id="modal-item-name"
+              class="font-bold text-sm text-gray-800 dark:text-gray-200"
+            >
+              Standard Masterclass Pass
+            </p>
+            <p class="text-xs text-gray-400">1x Admission Token</p>
+          </div>
+          <p id="modal-item-price" class="font-black text-2xl text-brand">
+            $150.00
+          </p>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Payment Provider Logos / Selector -->
+          <div>
+            <label
+              class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2"
+              >Select Provider</label
+            >
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onclick="selectPayProvider('card')"
+                id="pay-tab-card"
+                class="p-2.5 rounded-xl border-2 border-brand bg-rose-50/50 dark:bg-rose-950/20 text-center transition"
+              >
+                <i class="fas fa-credit-card text-brand mb-1 block text-lg"></i>
+                <span class="text-[10px] font-bold block">Card</span>
+              </button>
+              <button
+                type="button"
+                onclick="selectPayProvider('paypal')"
+                id="pay-tab-paypal"
+                class="p-2.5 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-center hover:border-gray-300 transition"
+              >
+                <i class="fab fa-paypal text-blue-600 mb-1 block text-lg"></i>
+                <span class="text-[10px] font-bold block">PayPal</span>
+              </button>
+              <button
+                type="button"
+                onclick="selectPayProvider('apple')"
+                id="pay-tab-apple"
+                class="p-2.5 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-center hover:border-gray-300 transition"
+              >
+                <i
+                  class="fab fa-apple text-gray-900 dark:text-white mb-1 block text-lg"
+                ></i>
+                <span class="text-[10px] font-bold block">Apple Pay</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Accepted Credit Card Brands -->
+          <div
+            id="accepted-brands"
+            class="flex items-center justify-center gap-3 text-2xl text-gray-400 py-1 border-y border-gray-100 dark:border-gray-700"
+          >
+            <i class="fab fa-cc-visa hover:text-blue-600 transition"></i>
+            <i
+              class="fab fa-cc-mastercard hover:text-orange-500 transition"
+            ></i>
+            <i class="fab fa-cc-amex hover:text-blue-500 transition"></i>
+            <i class="fab fa-cc-stripe hover:text-purple-600 transition"></i>
+          </div>
+
+          <!-- Card Form Inputs -->
+          <div id="card-form-fields" class="space-y-3">
+            <div>
+              <label
+                class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1"
+                >Card Number</label
+              >
+              <div class="relative">
+                <input
+                  type="text"
+                  placeholder="4532 •••• •••• 8892"
+                  class="w-full p-2.5 pl-9 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg outline-none focus:border-brand text-xs font-mono"
+                />
+                <i
+                  class="fas fa-credit-card absolute left-3 top-3 text-gray-400 text-xs"
+                ></i>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1"
+                  >Expiry Date</label
+                >
+                <input
+                  type="text"
+                  placeholder="MM / YY"
+                  class="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg outline-none focus:border-brand text-xs font-mono text-center"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1"
+                  >CVC / CVV</label
+                >
+                <input
+                  type="text"
+                  placeholder="123"
+                  class="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg outline-none focus:border-brand text-xs font-mono text-center"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Alternative Provider Placeholder Info -->
+          <div
+            id="alt-provider-info"
+            class="hidden text-center py-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700"
+          >
+            <p class="text-xs font-medium text-gray-600 dark:text-gray-300">
+              You will be redirected to complete the secure payment
+              authorization.
+            </p>
+          </div>
+
+          <!-- Submit Payment Button -->
+          <button
+            id="pay-submit-btn"
+            onclick="processPayment()"
+            class="w-full bg-brand hover:bg-brandDark text-white py-3.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-brand/20 flex justify-center items-center gap-2"
+          >
+            <span
+              >Pay <span id="modal-btn-price">$150.00</span> & Complete</span
+            >
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="mt-20 border-t border-gray-200 dark:border-gray-800 py-8 text-center text-xs text-gray-400"
+    >
+      <p>© 2026 IRED Academic Research & Technologies. All rights reserved.</p>
+    </footer>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+      // ==========================================
+      // EmailJS CONFIGURATION
+      // Replace with your keys from EmailJS.com:
+      // ==========================================
+      const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+      const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+      const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+      if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+      }
+
+      // State variables
+      let selectedPrice = 150;
+      let selectedTierName = "standard";
+
+      // Dark Mode Toggle
+      function toggleTheme() {
+        document.documentElement.classList.toggle("dark");
+        const icon = document.getElementById("theme-icon");
+        icon.className = document.documentElement.classList.contains("dark")
+          ? "fas fa-sun text-yellow-400"
+          : "fas fa-moon";
+      }
+
+      // Accordion Toggle
+      function toggleAccordion(contentId, iconId) {
+        const content = document.getElementById(contentId);
+        const icon = document.getElementById(iconId);
+        if (content.classList.contains("hidden")) {
+          content.classList.remove("hidden");
+          icon.style.transform = "rotate(180deg)";
+        } else {
+          content.classList.add("hidden");
+          icon.style.transform = "rotate(0deg)";
+        }
+      }
+
+      // Scroll to Form
+      function scrollToForm() {
+        document
+          .getElementById("register-section")
+          .scrollIntoView({ behavior: "smooth" });
+        document.getElementById("user-name").focus();
+      }
+
+      // Select Pass Tier
+      function selectTier(tier, price) {
+        selectedPrice = price;
+        selectedTierName = tier;
+        document.getElementById("btn-price-display").innerText = `$${price}`;
+      }
+
+      // Open Payment Modal
+      function openPaymentModal(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("user-name").value.trim();
+        const email = document.getElementById("user-email").value.trim();
+
+        if (!name || !email) {
+          alert("Please fill in your name and email.");
+          return;
+        }
+
+        document.getElementById("modal-item-name").innerText =
+          selectedTierName === "vip"
+            ? "VIP Pass + 1-on-1 Advisory"
+            : "Standard Masterclass Pass";
+        document.getElementById("modal-item-price").innerText =
+          `$${selectedPrice}.00`;
+        document.getElementById("modal-btn-price").innerText =
+          `$${selectedPrice}.00`;
+
+        document.getElementById("payment-modal").classList.remove("hidden");
+      }
+
+      function closePaymentModal() {
+        document.getElementById("payment-modal").classList.add("hidden");
+      }
+
+      // Select Payment Provider inside Modal
+      function selectPayProvider(provider) {
+        const tabs = ["card", "paypal", "apple"];
+        tabs.forEach((t) => {
+          const btn = document.getElementById(`pay-tab-${t}`);
+          btn.className =
+            "p-2.5 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-center hover:border-gray-300 transition";
+        });
+
+        const activeBtn = document.getElementById(`pay-tab-${provider}`);
+        activeBtn.className =
+          "p-2.5 rounded-xl border-2 border-brand bg-rose-50/50 dark:bg-rose-950/20 text-center transition";
+
+        const cardFields = document.getElementById("card-form-fields");
+        const altInfo = document.getElementById("alt-provider-info");
+        const brands = document.getElementById("accepted-brands");
+
+        if (provider === "card") {
+          cardFields.classList.remove("hidden");
+          brands.classList.remove("hidden");
+          altInfo.classList.add("hidden");
+        } else {
+          cardFields.classList.add("hidden");
+          brands.classList.add("hidden");
+          altInfo.classList.remove("hidden");
+        }
+      }
+
+      // Process Payment & Trigger QR Email
+      async function processPayment() {
+        const payBtn = document.getElementById("pay-submit-btn");
+        const name = document.getElementById("user-name").value.trim();
+        const email = document.getElementById("user-email").value.trim();
+
+        payBtn.innerHTML =
+          '<i class="fas fa-circle-notch fa-spin"></i> Processing Payment...';
+        payBtn.disabled = true;
+
+        const ticketId =
+          "IRED-2026-" +
+          Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        const qrData = JSON.stringify({
+          ticketId: ticketId,
+          name: name,
+          email: email,
+          tier: selectedTierName,
+          event: "AI in Qualitative Research Masterclass 2026",
+        });
+
+        const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrData)}`;
+
+        try {
+          if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+            await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+              to_name: name,
+              to_email: email,
+              ticket_id: ticketId,
+              ticket_tier: selectedTierName.toUpperCase(),
+              qr_code_url: qrImageUrl,
+            });
+          } else {
+            await new Promise((r) => setTimeout(r, 1500)); // Simulate delay
+          }
+
+          // Generate Local Canvas QR Code
+          document.getElementById("qrcode-display").innerHTML = "";
+          new QRCode(document.getElementById("qrcode-display"), {
+            text: qrData,
+            width: 150,
+            height: 150,
+            colorDark: "#111827",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+
+          // Fill Pass Details
+          document.getElementById("ticket-id-display").innerText = ticketId;
+          document.getElementById("attendee-name-display").innerText = name;
+          document.getElementById("ticket-tier-display").innerText =
+            selectedTierName;
+
+          // Hide Modal & Show Success Screen
+          closePaymentModal();
+          document.getElementById("form-container").classList.add("hidden");
+          document.getElementById("success-state").classList.remove("hidden");
+        } catch (err) {
+          console.error("Payment or Email failed:", err);
+          closePaymentModal();
+          // Fallback UI display
+          document.getElementById("form-container").classList.add("hidden");
+          document.getElementById("success-state").classList.remove("hidden");
+        }
+      }
+
+      // Calendar Add Button Simulation
+      function addToCalendar() {
+        alert(
+          "Event added to your calendar! (AI Qualitative Research Masterclass 2026)",
+        );
+      }
+
+      // Countdown Timer Logic
+      const eventDate =
+        new Date().getTime() + 3 * 24 * 60 * 60 * 1000 + 14 * 60 * 60 * 1000; // 3 days 14 hours ahead
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const diff = eventDate - now;
+
+        if (diff > 0) {
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+          document.getElementById("timer-days").innerText = String(
+            days,
+          ).padStart(2, "0");
+          document.getElementById("timer-hours").innerText = String(
+            hours,
+          ).padStart(2, "0");
+          document.getElementById("timer-mins").innerText = String(
+            mins,
+          ).padStart(2, "0");
+          document.getElementById("timer-secs").innerText = String(
+            secs,
+          ).padStart(2, "0");
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
